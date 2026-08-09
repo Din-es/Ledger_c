@@ -110,7 +110,7 @@ async function refresh() {
 		reports = [];
 		// Stay quiet on startup when the binary or repo isn't configured yet;
 		// the explicit refresh command surfaces the error.
-		console.warn("decision-ledger:", err instanceof Error ? err.message : err);
+		console.warn("decision-anchors:", err instanceof Error ? err.message : err);
 	}
 	onDidChange.fire();
 	vscode.window.visibleTextEditors.forEach(applyDecorations);

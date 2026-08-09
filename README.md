@@ -85,10 +85,13 @@ bias is to break loudly rather than relocate silently.
 - **[obsidian-decision-ledger](https://github.com/Din-es/obsidian-decision-ledger)**
   — authoring side, in its own repository. A ```` ```ledger ```` codeblock
   renders the live code a decision governs, plus a staleness sidebar.
-- **Decision Anchors** (`vscode-extension/`) — reading side. Gutter dot, CodeLens and hover on
-  governed spans, and a "why does this code exist?" command.
-  Build with `npm install && npx tsc -p ./`, then load the folder as an
-  unpacked extension (F5 in VS Code, or symlink into `~/.vscode/extensions`).
+- **[Decision Anchors](https://marketplace.visualstudio.com/items?itemName=Din-es.decision-anchors)**
+  (`vscode-extension/`) — reading side. Gutter dot, CodeLens and hover on
+  governed spans, and a "why does this code exist?" command. Install it with
+  `code --install-extension Din-es.decision-anchors`, or press F5 in that
+  folder to hack on it. It is listed under a different name than the CLI
+  because Marketplace names are globally unique and `decision-ledger` was
+  taken; its settings are still `decisionLedger.*`.
 
 ## This repo uses itself
 

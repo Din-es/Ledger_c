@@ -238,31 +238,28 @@ decision sorted worst-first.
 This is the direction that matters most day to day: you're reading unfamiliar
 code and want to know *why it's like that*.
 
-### Option A — install it for real (what you want most of the time)
+### Option A — install it from the Marketplace (what you want most of the time)
 
-The extension has **no third-party dependencies**, so installing is just a
-file copy.
-
-```bash
-cd vscode-extension
-npm install          # dev-only: TypeScript + @types/vscode
-npx tsc -p ./        # compiles src/ -> out/
-```
-
-Then copy `package.json`, `out/`, and `media/` into a folder under your VS Code
-extensions directory:
-
-| OS | Path |
-|---|---|
-| Windows | `%USERPROFILE%\.vscode\extensions\local.decision-ledger-0.1.0` |
-| macOS / Linux | `~/.vscode/extensions/local.decision-ledger-0.1.0` |
+The extension is published as **Decision Anchors**. Search that name in the
+Extensions view, or install it from the command line:
 
 ```bash
-DST=~/.vscode/extensions/local.decision-ledger-0.1.0
-mkdir -p "$DST" && cp -r package.json out media "$DST/"
+code --install-extension Din-es.decision-anchors
 ```
 
-Restart VS Code.
+[Marketplace listing](https://marketplace.visualstudio.com/items?itemName=Din-es.decision-anchors)
+
+> The extension is named *Decision Anchors* rather than *Decision Ledger*
+> because Marketplace extension names are globally unique and that one was
+> already taken. It is the same thing, and its settings still live under
+> `decisionLedger.*`.
+
+To install a specific build instead — a release asset, or one you packaged
+yourself with `npx @vscode/vsce package`:
+
+```bash
+code --install-extension decision-anchors-1.1.0.vsix
+```
 
 ### Option B — run it in the Extension Development Host (for hacking on it)
 
