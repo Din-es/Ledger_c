@@ -63,6 +63,12 @@ npx @vscode/vsce publish
 
 Docs: [Publishing an extension](https://code.visualstudio.com/api/working-with-extensions/publishing-extension)
 
+> **The extension publishes as `decision-anchors` / "Decision Anchors".**
+> Marketplace extension names are globally unique and permanent once
+> published. `decision-ledger` is held by `studiomedio`, whose extension has
+> the same pitch — so ours is named for its actual differentiator: anchors
+> that survive refactors. The CLI and the Obsidian plugin keep the ledger name.
+
 Nothing is blocking this one — `package.json` already has every required field
 (`name`, `version`, `publisher`, `engines.vscode`) and every recommended one
 (`description`, `icon`, `license`, `repository`). The account is the only
@@ -70,7 +76,7 @@ missing piece.
 
 **No account needed to test or share.** `npx @vscode/vsce package` produces a
 `.vsix` that anyone can install with
-`code --install-extension decision-ledger-<version>.vsix`. Worth doing before the
+`code --install-extension decision-anchors-<version>.vsix`. Worth doing before the
 public listing.
 
 ## 4. Obsidian community plugins

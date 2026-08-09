@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- Published as **Decision Anchors**. The Marketplace requires globally unique
+  extension names and `decision-ledger` was already taken.
+
 ## 1.0.1
 
 - First public release alongside `ledger` v1.0.1.

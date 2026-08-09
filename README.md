@@ -85,7 +85,7 @@ bias is to break loudly rather than relocate silently.
 - **[obsidian-decision-ledger](https://github.com/Din-es/obsidian-decision-ledger)**
   — authoring side, in its own repository. A ```` ```ledger ```` codeblock
   renders the live code a decision governs, plus a staleness sidebar.
-- `vscode-extension/` — reading side. Gutter dot, CodeLens and hover on
+- **Decision Anchors** (`vscode-extension/`) — reading side. Gutter dot, CodeLens and hover on
   governed spans, and a "why does this code exist?" command.
   Build with `npm install && npx tsc -p ./`, then load the folder as an
   unpacked extension (F5 in VS Code, or symlink into `~/.vscode/extensions`).

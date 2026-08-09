@@ -1,7 +1,12 @@
-# Decision Ledger for VS Code
+# Decision Anchors
 
 See *why* code is the way it is, without leaving the editor — and record a
 decision the moment you make one.
+
+An **anchor** ties a decision to the exact lines it governs. It is not a line
+number: it stores a content fingerprint and the lines themselves, so it follows
+the code through refactors, renames and edits, and tells you when the code has
+drifted away from what the decision claims.
 
 ## What it does
 
