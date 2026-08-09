@@ -97,18 +97,21 @@ bias is to break loudly rather than relocate silently.
 
 Four of the non-obvious choices in this codebase are bound with `ledger`, and
 `.github/workflows/decisions.yml` runs the gate on every pull request here. If
-you change the drift threshold, the rename threshold, the tie-break, or the
-record shape without touching the matching note in `docs/decisions/`, CI fails.
+you change the drift threshold, the rename threshold, the tie-break, the record
+shape, or the extension's published identity without touching the matching note
+in `docs/decisions/`, CI fails.
 
 ```bash
 ledger list
 ```
 
 ```
-[fresh] break-loudly       internal/ledger/resolve.go:15-17     conf 1.00
-[fresh] break-loudly       internal/ledger/resolve.go:238-245   conf 1.00
-[fresh] immutable-records  internal/ledger/record.go:42-55      conf 1.00
-[fresh] rename-threshold   internal/ledger/git.go:59-63         conf 1.00
+[fresh] break-loudly             internal/ledger/resolve.go:15-17  conf 1.00
+[fresh] break-loudly             internal/ledger/resolve.go:238-245  conf 1.00
+[fresh] extension-name           vscode-extension/package.json:2-3  conf 1.00
+[fresh] extension-name           vscode-extension/package.json:6-6  conf 1.00
+[fresh] immutable-records        internal/ledger/record.go:42-55  conf 1.00
+[fresh] rename-threshold         internal/ledger/git.go:59-63  conf 1.00
 ```
 
 Those notes are worth reading before changing the resolver — each records a bug

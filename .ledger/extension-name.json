@@ -1,0 +1,51 @@
+{
+  "id": "extension-name",
+  "title": "The VS Code extension is Decision Anchors, not Decision Ledger",
+  "note": "docs/decisions/extension-name.md",
+  "anchors": [
+    {
+      "file": "vscode-extension/package.json",
+      "range": [
+        2,
+        3
+      ],
+      "commit": "9550b744a59f1d37f63717a16d4bb9f5bfa16af3",
+      "fingerprint": "sha256:aafc01cbc96d1619356ca1ebe5c07c6aafe4004788476f790bf1f0247dfcbc3e",
+      "before": [
+        "{"
+      ],
+      "after": [
+        "  \"description\": \"Anchor a design decision to the code it governs, and see when that code drifts away from it.\",",
+        "  \"version\": \"1.1.0\",",
+        "  \"publisher\": \"Din-es\","
+      ],
+      "body": [
+        "  \"name\": \"decision-anchors\",",
+        "  \"displayName\": \"Decision Anchors\","
+      ]
+    },
+    {
+      "file": "vscode-extension/package.json",
+      "range": [
+        6,
+        6
+      ],
+      "commit": "9550b744a59f1d37f63717a16d4bb9f5bfa16af3",
+      "fingerprint": "sha256:7bc3f0c8deeeecdc7e79871d1d0e761396bdf694412540d4ce9b2e9ba8b31257",
+      "before": [
+        "  \"displayName\": \"Decision Anchors\",",
+        "  \"description\": \"Anchor a design decision to the code it governs, and see when that code drifts away from it.\",",
+        "  \"version\": \"1.1.0\","
+      ],
+      "after": [
+        "  \"engines\": {",
+        "    \"vscode\": \"^1.85.0\"",
+        "  },"
+      ],
+      "body": [
+        "  \"publisher\": \"Din-es\","
+      ]
+    }
+  ],
+  "created": "2026-08-09T05:49:01Z"
+}

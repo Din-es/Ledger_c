@@ -33,6 +33,13 @@ go install github.com/Din-es/Ledger_c/cmd/ledger@latest
 Or download a binary from
 [Releases](https://github.com/Din-es/Ledger_c/releases).
 
+> **Why is the binary called `ledger` when the extension is called Decision
+> Anchors?** Marketplace extension names are globally unique, and
+> `decision-ledger` was already taken by an unrelated publisher. Only this
+> extension was renamed — the CLI, the `.ledger/` records and the Obsidian
+> plugin all keep the ledger name, as do this extension's own
+> `decisionLedger.*` settings. Same project, one name it could not have.
+
 ## Setup
 
 Point the extension at the binary — in your workspace `.vscode/settings.json`:
