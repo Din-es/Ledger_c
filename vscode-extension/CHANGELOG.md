@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.1
+
+- Startup warnings log under `decision-anchors` rather than the extension's
+  former name.
+- The README — which is this listing — now explains why the extension is called
+  Decision Anchors while the CLI it drives is called `ledger`. Unexplained, the
+  mismatch reads as a mistake.
+
 ## 1.1.0
 
 - Published as **Decision Anchors**. The Marketplace requires globally unique

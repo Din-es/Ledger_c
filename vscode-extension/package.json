@@ -2,7 +2,7 @@
   "name": "decision-anchors",
   "displayName": "Decision Anchors",
   "description": "Anchor a design decision to the code it governs, and see when that code drifts away from it.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "publisher": "Din-es",
   "engines": {
     "vscode": "^1.85.0"

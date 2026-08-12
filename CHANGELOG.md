@@ -1,5 +1,39 @@
 # Changelog
 
+## v1.2.2
+
+No engine changes — the resolver, the gate and the record format are byte for
+byte what v1.2.1 shipped. This release exists to carry the naming work and the
+documentation that goes with it.
+
+**Changed**
+
+- The VS Code extension publishes as **Decision Anchors** (`decision-anchors`),
+  because Marketplace extension names are globally unique and `decision-ledger`
+  was already taken by an unrelated publisher. The CLI, the `.ledger/` records,
+  the Go module path and the Obsidian plugin all keep the ledger name, as do
+  the extension's own `decisionLedger.*` settings — renaming those would
+  silently drop the configuration of anyone who had already set them.
+- Extension **1.1.1**: logs under its own name rather than the old one, and its
+  README — which is the Marketplace listing — now explains why the extension
+  and the binary are named differently.
+
+**Added**
+
+- `docs/decisions/extension-name.md`, anchored to the `name`, `displayName` and
+  `publisher` fields it describes. Changing the extension's published identity
+  now fails the gate unless the note is revisited. `version` and `description`
+  are deliberately outside the anchor so ordinary releases do not trip it.
+
+**Fixed**
+
+- Release assets were attached as `decision-ledger.vsix` regardless of the
+  extension's actual name. `vsce` now derives the filename from `package.json`,
+  so it tracks the name and version on its own.
+- `GETTING_STARTED.md` told readers to hand-copy files into a
+  `local.decision-ledger-0.1.0` folder. The extension is on the Marketplace
+  now, so that section is one install command.
+
 ## v1.2.1
 
 **Fixed**
