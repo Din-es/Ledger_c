@@ -4,9 +4,14 @@ Decisions that can't silently rot. Bind a design decision to the exact code it
 governs; `ledger` keeps the link anchored as the code moves, and fails CI when
 the code changes without the decision being revisited.
 
-![Anchoring a decision, following it through a refactor, and blocking a pull
-request that changes the code without revisiting the
-rationale](docs/media/demo.gif)
+![One decision seen from all three surfaces: the Obsidian note rendering the
+live code it governs and reporting 75% drift, the same anchor as gutter dots
+and a why: lens in VS Code, the sidebar listing every decision worst-first, and
+ledger verify exiting 1 in CI](docs/media/surfaces.gif)
+
+*One decision, `jitter-backoff`, followed across all three surfaces. Every one
+of them independently reports the same 75% drift, because all three are thin
+clients over the same engine.*
 
 **New here? Read [GETTING_STARTED.md](GETTING_STARTED.md)** — plain-language
 explanation, first decision in five minutes, and setup for Obsidian, VS Code,
@@ -70,6 +75,10 @@ Builds a throwaway repo and walks the whole lifecycle: bind, refactor, rename,
 a PR blocked for not revisiting the rationale, the same PR passing once it
 does, `why` from the code side, and the decision breaking when its code is
 deleted.
+
+![The CLI lifecycle: binding a decision, following it through a refactor, and a
+pull request blocked for changing the code without revisiting the
+rationale](docs/media/demo.gif)
 
 ## How anchoring works
 
