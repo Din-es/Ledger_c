@@ -7,6 +7,11 @@
 - The README — which is this listing — now explains why the extension is called
   Decision Anchors while the CLI it drives is called `ledger`. Unexplained, the
   mismatch reads as a mistake.
+- Packaging now compiles first, via a `vscode:prepublish` script. Without it,
+  `vsce package` and `vsce publish` shipped whatever happened to be sitting in
+  `out/` — a stale build was packaged silently, with no warning, because only
+  `out/` is included in the VSIX and `vsce` checks that the entrypoint exists
+  rather than that it is current.
 
 ## 1.1.0
 

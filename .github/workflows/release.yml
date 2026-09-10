@@ -57,7 +57,9 @@ jobs:
         working-directory: vscode-extension
         run: |
           npm install
-          npx tsc -p ./
+          # No explicit tsc here on purpose: `vscode:prepublish` compiles, so CI
+          # exercises the same path a human running `vsce publish` takes. An
+          # explicit compile would make CI pass even if that hook regressed.
           npx --yes @vscode/vsce package
 
       - uses: actions/upload-artifact@v5
