@@ -79,22 +79,41 @@ your-repo/
 
 ---
 
-## 3. Setup — build the engine
+## 3. Setup — get the engine
 
-You need **Go 1.21+** and **git**. Everything else is optional.
+You need **git**. Go is only needed if you install with `go install` or build
+from source.
+
+**With Go 1.21+ — the quickest way:**
 
 ```bash
-cd decision-ledger
-go build -o ledger.exe ./cmd/ledger
+go install github.com/Din-es/Ledger_c/cmd/ledger@latest
 ```
 
-On macOS/Linux drop the `.exe`. Put it on your `PATH`, or note the full path —
-the editor integrations need it either way.
+That drops `ledger` into `$GOPATH/bin` (usually `~/go/bin`), so make sure that
+directory is on your `PATH`.
+
+**Without Go:** download a prebuilt binary for Windows, macOS or Linux from
+[Releases](https://github.com/Din-es/Ledger_c/releases), unpack it, and put it
+somewhere on your `PATH`.
+
+**From source**, if you want to change the engine itself:
+
+```bash
+git clone https://github.com/Din-es/Ledger_c
+cd Ledger_c
+go build -o ledger ./cmd/ledger
+```
+
+On Windows, build with `-o ledger.exe` instead.
+
+However you got it, either put the binary on your `PATH` or note its full
+path — the editor integrations ask for it either way.
 
 Check it works:
 
 ```bash
-./ledger.exe --help
+ledger --help
 ```
 
 ---
@@ -212,7 +231,8 @@ That's the core loop. Everything below is surfacing it where you already work.
 3. In Obsidian: **Settings → Community plugins** → turn off Restricted mode →
    enable **Decision Ledger**
 4. In the plugin's settings, set:
-   - **Ledger binary** — full path to `ledger.exe`
+   - **Ledger binary** — full path to the `ledger` binary (`ledger.exe` on
+     Windows), or just `ledger` if it is on your `PATH`
    - **Repository path** — full path to your repo
 
 **Use it:** put a `ledger` block in any decision note:
