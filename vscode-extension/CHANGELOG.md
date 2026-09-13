@@ -12,6 +12,8 @@
   `out/` — a stale build was packaged silently, with no warning, because only
   `out/` is included in the VSIX and `vsce` checks that the entrypoint exists
   rather than that it is current.
+- The listing shows the product running: one decision followed across the
+  Obsidian note, the VS Code gutter and the CI gate.
 
 ## 1.1.0
 

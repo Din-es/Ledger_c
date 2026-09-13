@@ -8,6 +8,14 @@ number: it stores a content fingerprint and the lines themselves, so it follows
 the code through refactors, renames and edits, and tells you when the code has
 drifted away from what the decision claims.
 
+![One decision seen from all three surfaces: the Obsidian note rendering the
+live code it governs at 75% drift, the same anchor as gutter dots and a why:
+lens in VS Code, the sidebar listing every decision worst-first, and ledger
+verify exiting 1 in CI](https://raw.githubusercontent.com/Din-es/Ledger_c/main/docs/media/surfaces.gif)
+
+*One decision followed across the note, the code and the CI gate. Every surface
+reports the same drift, because all three are thin clients over one engine.*
+
 ## What it does
 
 A design decision gets anchored to the exact lines of code it governs. The
