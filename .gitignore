@@ -6,3 +6,6 @@ vscode-extension/package-lock.json
 
 # local working notes, not for the public repo
 /CONTEXT.md
+
+# built skill bundle, rebuilt from agensi-skill/ on demand
+/decision-anchors-skill-*.zip
