@@ -297,11 +297,15 @@ jobs:
         with:
           go-version: "1.26"
 
-      - name: build ledger
-        run: go build -o ledger ./cmd/ledger
+      # Installs the published engine. This scaffold is written into whichever
+      # repo ran "ledger init", which is almost never this project's own repo,
+      # so it must not assume ./cmd/ledger exists locally. setup-go puts
+      # GOPATH/bin on PATH, so "ledger" is callable straight after this.
+      - name: install ledger
+        run: go install github.com/Din-es/Ledger_c/cmd/ledger@latest
 
       - name: verify decisions vs. their code
-        run: ./ledger verify --since "${{ github.event.pull_request.base.sha }}"
+        run: ledger verify --since "${{ github.event.pull_request.base.sha }}"
 `
 
 func cmdResolve(args []string) error {
@@ -574,9 +578,23 @@ func icon(status string) string {
 	}
 }
 
+// short abbreviates a commit SHA for display. It only truncates something that
+// actually is a SHA: `verify --since` passes the user's own ref through here,
+// and blind truncation turned "baseline" into "baselin" and, worse,
+// "origin/main" into "origin/" — a message that reads like the tool compared
+// against the wrong thing.
 func short(sha string) string {
-	if len(sha) >= 7 {
-		return sha[:7]
+	if len(sha) < 40 || !isHex(sha) {
+		return sha
 	}
-	return sha
+	return sha[:7]
+}
+
+func isHex(s string) bool {
+	for _, c := range s {
+		if (c < '0' || c > '9') && (c < 'a' || c > 'f') && (c < 'A' || c > 'F') {
+			return false
+		}
+	}
+	return len(s) > 0
 }

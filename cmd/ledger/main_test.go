@@ -3,6 +3,7 @@ package main
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/Din-es/Ledger_c/internal/ledger"
@@ -84,6 +85,32 @@ func TestCmdUnbindRejectsPathLikeID(t *testing.T) {
 	for _, id := range []string{"", ".", "..", "../outside", `..\\outside`} {
 		if err := cmdUnbind([]string{id}); err == nil {
 			t.Fatalf("cmdUnbind(%q) accepted a path-like id", id)
+		}
+	}
+}
+
+// short() is used both for real commit SHAs and for whatever the user passed to
+// `verify --since`. It used to truncate anything over 7 characters, so a branch
+// name came back mangled in the gate's own output: "baseline" printed as
+// "baselin", and "origin/main" — the form the CI docs recommend — printed as
+// "origin/", which reads as though the gate diffed against the wrong ref.
+func TestShortOnlyAbbreviatesRealSHAs(t *testing.T) {
+	const sha = "78dbbdf762cefc950f2832f73513926203791e72"
+
+	for _, tc := range []struct {
+		in, want string
+	}{
+		{sha, "78dbbdf"},                  // a real SHA still abbreviates
+		{strings.ToUpper(sha), "78DBBDF"}, // uppercase hex is still a SHA
+		{"origin/main", "origin/main"},    // the ref the CI guide documents
+		{"baseline", "baseline"},          // the case that exposed this
+		{"main", "main"},                  // short refs were never affected
+		{"HEAD~3", "HEAD~3"},              // revision syntax survives
+		{"release/2026-01-candidate", "release/2026-01-candidate"},
+		{"", ""},
+	} {
+		if got := short(tc.in); got != tc.want {
+			t.Errorf("short(%q) = %q, want %q", tc.in, got, tc.want)
 		}
 	}
 }

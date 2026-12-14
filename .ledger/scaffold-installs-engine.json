@@ -1,0 +1,38 @@
+{
+  "id": "scaffold-installs-engine",
+  "title": "The scaffolded CI gate installs the engine, it does not build it",
+  "note": "docs/decisions/scaffold-installs-engine.md",
+  "anchors": [
+    {
+      "file": "cmd/ledger/main.go",
+      "range": [
+        300,
+        308
+      ],
+      "commit": "b8082df4f7b401dde41446dab92437322960fc42",
+      "fingerprint": "sha256:224e207dfac0c5d22fd1d27668b39e4f2eb3f275521bd72e3bfd0332499dd0bb",
+      "before": [
+        "        with:",
+        "          go-version: \"1.26\"",
+        ""
+      ],
+      "after": [
+        "`",
+        "",
+        "func cmdResolve(args []string) error {"
+      ],
+      "body": [
+        "      # Installs the published engine. This scaffold is written into whichever",
+        "      # repo ran \"ledger init\", which is almost never this project's own repo,",
+        "      # so it must not assume ./cmd/ledger exists locally. setup-go puts",
+        "      # GOPATH/bin on PATH, so \"ledger\" is callable straight after this.",
+        "      - name: install ledger",
+        "        run: go install github.com/Din-es/Ledger_c/cmd/ledger@latest",
+        "",
+        "      - name: verify decisions vs. their code",
+        "        run: ledger verify --since \"${{ github.event.pull_request.base.sha }}\""
+      ]
+    }
+  ],
+  "created": "2026-12-14T10:17:13Z"
+}
