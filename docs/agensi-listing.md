@@ -106,3 +106,33 @@ engine, the VS Code extension and the CI gate.
 
 Converting free → paid later is supported (it needs a confirmation), so this is
 reversible if the skill proves it earns its own keep.
+
+---
+
+## Submitted
+
+Published to review 2026-12-14 via the Agensi MCP connector (`submit_skill`),
+not the web form.
+
+| | |
+|---|---|
+| Listing | `agensi.io/skills/decision-anchors-know-why-code-exists-before-changing-it` |
+| Skill id | `61908619-db8f-4ed9-bc70-4c1d008c7dc0` |
+| Name | Decision Anchors: Know Why Code Exists Before Changing It |
+| Price | Free |
+| Version | 1.2.2 |
+| Security scan | pass |
+| Review | pending (24-48h) |
+
+The name gained a plain-words suffix at submission. Agensi's form rejects
+filename-shaped names and asks for the name a buyer would search for, so
+"Decision Anchors" alone would have been weak for discovery while the bare slug
+form would have been refused outright. The brand still leads, so it lines up
+with the VS Code Marketplace listing.
+
+Not set, and worth adding later: logo, screenshots, FAQ, support method.
+`upload_skill_media` takes a logo, up to 6 screenshots and a video.
+
+To revise: `update_skill` with a higher version and a changelog — the live
+version keeps serving buyers until the update clears review. `withdraw_skill`
+pulls a listing back out of review.
