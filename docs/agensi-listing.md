@@ -121,8 +121,9 @@ not the web form.
 | Name | Decision Anchors: Know Why Code Exists Before Changing It |
 | Price | Free |
 | Version | 1.2.2 |
-| Security scan | pass |
-| Review | pending (24-48h) |
+| Security scan | approved |
+| Review | **live** (cleared ~20 min after submission) |
+| Screenshots | 4, served from docs/media/screenshots/ over raw.githubusercontent |
 
 The name gained a plain-words suffix at submission. Agensi's form rejects
 filename-shaped names and asks for the name a buyer would search for, so
@@ -130,8 +131,20 @@ filename-shaped names and asks for the name a buyer would search for, so
 form would have been refused outright. The brand still leads, so it lines up
 with the VS Code Marketplace listing.
 
-Not set, and worth adding later: logo, screenshots, FAQ, support method.
-`upload_skill_media` takes a logo, up to 6 screenshots and a video.
+Not set, and worth adding later: logo, FAQ, support method.
+`upload_skill_media` takes a logo, up to 6 screenshots and a video, and works
+on a listing that is already live.
+
+## Changing the price
+
+Not possible from the connector. `update_skill` carries files, version,
+changelog, permissions and tools, but no price; `submit_skill` only sets a
+price when it creates a listing. A price change on a live listing goes through
+the dashboard listing editor.
+
+Two further gates: Agensi's floor for a paid skill is $1, so $0.99 is refused,
+and a paid listing needs a payout method connected first (Stripe Connect in the
+EEA, UK, Switzerland, Gibraltar, US and Canada; USDC on Solana elsewhere).
 
 To revise: `update_skill` with a higher version and a changelog — the live
 version keeps serving buyers until the update clears review. `withdraw_skill`
