@@ -16,8 +16,9 @@ because merely *looking* at the decision had modified it.
 
 ## Decision
 
-Nothing writes to `.ledger/*.json` outside of an explicit `bind`. Resolution is
-computed on demand, every time.
+Only explicit `bind` and `unbind` commands change decision records. Removing
+one anchor with `unbind --anchor` saves the remaining anchors in order.
+Resolution is computed on demand, every time.
 
 ## The code this governs
 

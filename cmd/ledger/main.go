@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -60,7 +61,8 @@ usage:
        [--title "..."] [--add]                      --add appends another anchor
        [--note-file <path>]                          where the rationale lives
                                                     (default docs/decisions/<id>.md)
-  ledger unbind <id>                                 retire a decision record; keep its rationale
+  ledger unbind <id>                                retire a record and keep its rationale
+  ledger unbind <id> --anchor <n>                   remove one anchor by its resolve number
   ledger resolve <id> [--json]                      where is this code now?
   ledger why <file>[:<line>[-<end>]] [--json]       which decision governs this?
   ledger list [--json]                              status of every decision
@@ -205,12 +207,11 @@ func cmdBind(args []string) error {
 	return nil
 }
 
-// cmdUnbind retires a decision record without deleting its rationale. The
-// prose may still be useful history, and removing it would be an irreversible
-// surprise from a command whose job is to stop tracking code.
+// cmdUnbind keeps the rationale even when retiring the whole decision.
+// The prose may still be useful history after the code is gone.
 func cmdUnbind(args []string) error {
-	if len(args) != 1 {
-		return fmt.Errorf("unbind needs exactly one decision id")
+	if len(args) != 1 && (len(args) != 3 || args[1] != "--anchor") {
+		return fmt.Errorf("usage: ledger unbind <id> [--anchor <n>]")
 	}
 	if err := validDecisionID(args[0]); err != nil {
 		return err
@@ -218,6 +219,24 @@ func cmdUnbind(args []string) error {
 	rec, err := ledger.Load(args[0])
 	if err != nil {
 		return err
+	}
+	if len(args) == 3 {
+		n, err := strconv.Atoi(args[2])
+		if err != nil || n < 1 || n > len(rec.Anchors) {
+			return fmt.Errorf("invalid anchor %q for %s: check ledger resolve %s", args[2], args[0], args[0])
+		}
+		if len(rec.Anchors) == 1 {
+			return fmt.Errorf("cannot remove the last anchor: use ledger unbind %s to retire the decision", args[0])
+		}
+		if rec.ID != args[0] {
+			return fmt.Errorf("decision id %q does not match %q", rec.ID, args[0])
+		}
+		rec.Anchors = slices.Delete(rec.Anchors, n-1, n)
+		if err := rec.Save(); err != nil {
+			return err
+		}
+		fmt.Printf("unbound anchor %d from %s\n", n, rec.ID)
+		return nil
 	}
 	if err := ledger.Remove(args[0]); err != nil {
 		return err
@@ -320,8 +339,11 @@ func cmdResolve(args []string) error {
 		return emitJSON(rec.Reports())
 	}
 
-	for _, a := range rec.Anchors {
+	for i, a := range rec.Anchors {
 		res := ledger.Resolve(a)
+		if len(rec.Anchors) > 1 {
+			fmt.Printf("[%d] ", i+1)
+		}
 		loc := "—"
 		if res.Range[1] > 0 {
 			loc = fmt.Sprintf("%s:%d-%d", res.File, res.Range[0], res.Range[1])
