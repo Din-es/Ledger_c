@@ -3,6 +3,7 @@ package main
 import (
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -72,6 +73,59 @@ func TestCmdUnbindRemovesOnlyRecord(t *testing.T) {
 	}
 	if _, err := os.Stat(rec.Note); err != nil {
 		t.Fatalf("unbind removed rationale: %v", err)
+	}
+}
+
+func TestCmdUnbindOneAnchor(t *testing.T) {
+	t.Chdir(t.TempDir())
+	keep := ledger.Anchor{File: "file.go", Range: [2]int{12, 15}}
+	old := ledger.Anchor{File: "file.go", Range: [2]int{23, 25}}
+	wider := ledger.Anchor{File: "file.go", Range: [2]int{23, 28}}
+	rec := ledger.LinkRecord{
+		ID: "limit", Title: "Batch limit", Note: "limit.md", Created: "2026-01-01",
+		Anchors: []ledger.Anchor{keep, old, wider},
+	}
+	if err := rec.Save(); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(rec.Note, []byte("history"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	if err := cmdUnbind([]string{"limit", "--anchor", "2"}); err != nil {
+		t.Fatal(err)
+	}
+	got, err := ledger.Load(rec.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	rec.Anchors = []ledger.Anchor{keep, wider}
+	if !reflect.DeepEqual(*got, rec) {
+		t.Fatalf("after removing the old span, got %+v, want %+v", *got, rec)
+	}
+	if body, err := os.ReadFile(rec.Note); err != nil || string(body) != "history" {
+		t.Fatalf("rationale changed: %q, %v", body, err)
+	}
+}
+
+func TestCmdUnbindInvalidAnchorKeepsRecord(t *testing.T) {
+	t.Chdir(t.TempDir())
+	rec := ledger.LinkRecord{ID: "limit", Anchors: []ledger.Anchor{{File: "file.go"}}}
+	if err := rec.Save(); err != nil {
+		t.Fatal(err)
+	}
+	for _, args := range [][]string{
+		{"limit", "--anchor"}, {"limit", "--anchor", "bad"}, {"limit", "--anchor", "-1"},
+		{"limit", "--anchor", "0"}, {"limit", "--anchor", "2"}, {"limit", "--other", "1"},
+		{"limit", "--anchor", "1", "extra"}, {"limit", "--anchor", "1"}, // last anchor
+	} {
+		if err := cmdUnbind(args); err == nil {
+			t.Errorf("unbind %v succeeded", args)
+		}
+		got, err := ledger.Load(rec.ID)
+		if err != nil || !reflect.DeepEqual(got, &rec) {
+			t.Fatalf("unbind %v changed the record: %+v, %v", args, got, err)
+		}
 	}
 }
 

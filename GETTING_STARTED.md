@@ -209,6 +209,13 @@ ledger bind src/sync/client.kt:88-90 --note batch-cap --add
 Each anchor resolves independently, and a change to any of them flags the
 decision.
 
+If a span grows, `--add` keeps the old span alongside the new one.
+Run `ledger resolve batch-cap` to see the numbered anchors. If the old
+span is number 2, run `ledger unbind batch-cap --anchor 2` to remove
+just that span. Numbers start at 1 and shift after a removal, so check
+again before removing another. To retire the whole decision, including
+its last anchor, use `ledger unbind batch-cap`. The rationale stays on disk.
+
 That's the core loop. Everything below is surfacing it where you already work.
 
 ---
@@ -362,6 +369,7 @@ decision's code is *gone*. Add `--strict` to also fail on drift.
 | `ledger bind <file>:<start>-<end> --note <id>` | Anchor a decision to code (re-run to re-anchor) |
 | `ledger bind ... --note <id> --add` | Add another anchor to the same decision |
 | `ledger bind ... --note-file <path>` | Where the rationale lives (default `docs/decisions/<id>.md`) |
+| `ledger unbind <id> --anchor <n>` | Remove one numbered anchor from a multi-anchor decision |
 | `ledger unbind <id>` | Retire a decision record while keeping its rationale document |
 | `ledger resolve <id>` | Where is this decision's code now? |
 | `ledger why <file>[:<line>[-<end>]]` | Which decisions govern this file, line, or range? |
