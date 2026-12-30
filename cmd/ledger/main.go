@@ -30,6 +30,8 @@ func main() {
 		err = cmdVerify(os.Args[2:])
 	case "list":
 		err = cmdList(os.Args[2:])
+	case "export":
+		err = cmdExport(os.Args[2:])
 	case "why":
 		err = cmdWhy(os.Args[2:])
 	case "init":
@@ -64,6 +66,7 @@ usage:
   ledger resolve <id> [--json]                      where is this code now?
   ledger why <file>[:<line>[-<end>]] [--json]       which decision governs this?
   ledger list [--json]                              status of every decision
+  ledger export [--format html|markdown] [--out FILE]  report with live code (default HTML on stdout)
   ledger verify [--since <base>] [--strict]         CI gate
 
 exit codes:

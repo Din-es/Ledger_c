@@ -46,6 +46,7 @@ ledger unbind <id>
 ledger resolve <id> [--json]
 ledger why <file>[:<line>[-<end>]] [--json]
 ledger list [--json]
+ledger export [--format html|markdown] [--out FILE]
 ledger verify [--since <base>] [--strict]
 ```
 
@@ -63,6 +64,12 @@ ledger verify [--since <base>] [--strict]
   `<base>` and `HEAD` but its note/record was not touched in the same range.
 - **list** — resolve every decision at once. `--json` is the IPC surface the
   editor integrations consume.
+- **export** — write a self-contained report of the current code and links
+  to the decision notes. Defaults to HTML on stdout. Run
+  `ledger export --out decisions.html` or `ledger export --format markdown --out decisions.md`.
+  Decisions appear once, grouped by their worst anchor (broken, drifted,
+  then fresh). Each span keeps its own status. Note links are relative to
+  the output file, or to the working directory for stdout.
 - **why** — the reverse of bind: which decisions govern this line or range?
 
 ## Demo
