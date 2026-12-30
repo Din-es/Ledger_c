@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Decision notes, current code locations and live snippets grouped by status.">
+<title>Decision report</title>
+<style>
+:root {
+  --paper: #f0f3f7; --ink: #111824; --muted: #424e60; --rule: #b9c4d1; --link: #1648bf;
+  --broken: #e34948; --drifted: #eda100; --fresh: #1baf7a;
+  --mono: ui-monospace, Consolas, monospace;
+}
+html, body { overflow-x: clip }
+body { max-width: 64rem; margin: auto; padding: 1.5rem 5%; background: var(--paper); color: var(--ink); font: 1rem/1.55 var(--mono); overflow-wrap: anywhere }
+h1, h2, h3 { min-width: 0; overflow-wrap: break-word; text-wrap: balance; line-height: 1.25 }
+h1 { font-size: 1.8rem }
+h2 { border-top: 2px solid; padding-top: .7rem; font-size: 1.2rem; text-transform: capitalize }
+h3 { font-size: 1.1rem; margin: 0; flex: 1 1 20rem }
+article { padding: 1rem 0; border-bottom: 1px solid var(--rule) }
+header { display: flex; align-items: baseline; flex-wrap: wrap; gap: .5rem 1rem }
+a { color: var(--link); text-underline-offset: .2em }
+a:hover { text-decoration-thickness: 2px }
+a:active { color: var(--ink) }
+a:focus-visible { outline: 2px solid; outline-offset: 3px }
+p { color: var(--muted); margin-bottom: .4rem }
+strong { color: var(--ink); border-bottom: 3px solid var(--state) }
+.broken { --state: var(--broken) }
+.drifted { --state: var(--drifted) }
+.fresh { --state: var(--fresh) }
+pre { margin-top: 0; padding: 1rem; background: var(--ink); color: var(--paper); white-space: pre-wrap; tab-size: 4 }
+pre, code { font: .9375rem/1.55 var(--mono) }
+@media print {
+  pre { color: var(--ink); background: none; padding: 0 }
+  h2, header, p { break-after: avoid }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Decision report</h1>
+{{range .}}
+<section>
+<h2>{{.Status}} ({{len .Decisions}})</h2>
+{{range .Decisions}}
+<article>
+  <header>
+    <h3>{{.Title}}</h3>
+    {{if .NoteURL}}<a href="{{.NoteURL}}" aria-label="Read note for {{.Title}}">Read note</a>{{end}}
+  </header>
+  {{range .Anchors}}
+  <p><strong class="{{.Status}}">{{.Status}}</strong> <code>{{location .}}</code></p>
+  {{if .Code}}<pre><code>{{join .Code "\n"}}</code></pre>{{else}}<p>Live code unavailable.</p>{{end}}
+  {{end}}
+</article>
+{{end}}
+</section>
+{{else}}
+<p>No decisions recorded.</p>
+{{end}}
+</main>
+</body>
+</html>

@@ -366,6 +366,7 @@ decision's code is *gone*. Add `--strict` to also fail on drift.
 | `ledger resolve <id>` | Where is this decision's code now? |
 | `ledger why <file>[:<line>[-<end>]]` | Which decisions govern this file, line, or range? |
 | `ledger list` | Status of every decision |
+| `ledger export --format html --out decisions.html` | Share a report with the live code and links to the notes. Use `--format markdown` for a Markdown file. |
 | `ledger verify` | Fail if any decision's code is gone |
 | `ledger verify --since <sha>` | Fail if code changed without revisiting the rationale |
 
